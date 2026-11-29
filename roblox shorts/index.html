@@ -1,1 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- =========================
+       SEO DASAR
+  ========================== -->
+
+  <!-- GANTI: Judul halaman -->
+  <title>Roblox Shorts - Roblox Indonesia</title>
+
+  <!-- GANTI: Deskripsi halaman -->
+  <meta name="description"
+        content="Roblox Shorts Informasi Kumpulan Video Dari Berisi Tentang Roblox">
+
+  <meta name="robots"
+        content="index, follow, max-image-preview:large">
+
+  <meta name="googlebot"
+        content="index, follow">
+
+  <meta name="theme-color"
+        content="#202124">
+
+
+  <!-- =========================
+       URL HALAMAN
+  ========================== -->
+
+  <!-- GANTI: Sesuai URL halaman -->
+  <link rel="canonical"
+        href="https://robloxindonesia.github.io/robloxshorts/">
+
+
+  <!-- =========================
+       FAVICON
+  ========================== -->
+
+  <link rel="icon"
+        type="image/png"
+        sizes="48x48"
+        href="https://robloxindonesia.github.io/favicon.png">
+
+  <link rel="icon"
+        type="image/svg+xml"
+        href="https://robloxindonesia.github.io/favicon.svg">
+
+  <link rel="apple-touch-icon"
+        href="https://robloxindonesia.github.io/favicon.png">
+
+
+  <!-- =========================
+       OPEN GRAPH
+  ========================== -->
+
+  <meta property="og:type"
+        content="website">
+
+  <!-- GANTI -->
+  <meta property="og:title"
+        content="Roblox Shorts- Roblox Indonesia">
+
+  <!-- GANTI -->
+  <meta property="og:description"
+        content="Roblox Shorts Informasi Kumpulan Video Dari Berisi Tentang Roblox">
+
+  <!-- GANTI -->
+  <meta property="og:url"
+        content="https://robloxindonesia.github.io/robloxshorts/">
+
+  <meta property="og:site_name"
+        content="Roblox Indonesia">
+
+  <meta property="og:image"
+        content="https://robloxindonesia.github.io/favicon.png">
+
+  <meta property="og:locale"
+        content="id_ID">
+
+
+  <!-- =========================
+       TWITTER / X
+  ========================== -->
+
+  <meta name="twitter:card"
+        content="summary">
+
+  <!-- GANTI -->
+  <meta name="twitter:title"
+        content="Roblox Shorts- Roblox Indonesia">
+
+  <!-- GANTI -->
+  <meta name="twitter:description"
+        content="Roblox Shorts Informasi Kumpulan Video Dari Berisi Tentang Roblox">
+
+  <meta name="twitter:image"
+        content="https://robloxindonesia.github.io/favicon.png">
+
+
+  <!-- =========================
+       STRUCTURED DATA
+  ========================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Roblox Shorts- Roblox Indonesia",
+    "description": "Roblox Shorts Informasi Kumpulan Video Dari Berisi Tentang Roblox",
+    "url": "https://robloxindonesia.github.io/robloxshorts/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Roblox Indonesia",
+      "url": "https://robloxindonesia.github.io/"
+    }
+  }
+  </script>
+
+
+  <!-- =========================
+       WEBSITE
+  ========================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Roblox Indonesia",
+    "url": "https://robloxindonesia.github.io/"
+  }
+  </script>
+<link rel="stylesheet" href="/server/style/home-page.css">
+<link rel="stylesheet" href="/server/style/shorts-page.css">
+</head>
+<body>
+
+<div id="menuDropdown" class="sidebar">
+    <div class="close-btn1">
+        <div id="logo2"></div>
+        <span class="close-btn" onclick="closeMenu()">×</span>
+    </div>
+    <a id="link1"></a>
+    <a href="v2.1">Shorts Lama</a>
+    <a id="link10"></a>
+    <a id="link11"></a>
+    <a id="link12"></a>
+    <a id="link13"></a>
+    <a id="link14"></a>
+    <a id="link15"></a>
+    <a id="link16"></a>
+    <a id="link17"></a>
+    <a id="link18"></a>
+    <a id="link19"></a>
+    <a id="link20"></a>
+</div>
+<div class="shorts">
+<section class="short">
+
+    <video
+        id="video"
+        playsinline
+        loop
+        preload="auto"
+    ></video>
+
+    <div class="video-progress">
+
+        <div
+            class="video-time"
+            id="videoTime"
+        >
+            0:00 / 0:00
+        </div>
+
+        <div id="progressBar"></div>
+
+    </div>
+    <div class="overlay"></div>
+        <div class="top-bar">
+
+            <div class="logo">
+                Roblox Shorts
+            </div>
+
+            <div
+                class="search1"
+                onclick="openMenu()"
+            >
+                ☰
+            </div>
+
+        </div>
+        
+<div class="quality-control">
+
+    <button id="orderControl" aria-label="Acak"></button>
+    
+    <button id="speedControl">
+       1×
+    </button>
+
+    <select
+        id="quality"
+        class="quality-select"
+    >
+        <option value="auto">Auto</option>
+        <option value="2160">2160p</option>
+        <option value="1440">1440p</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="540">540p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+        <option value="240">240p</option>
+        <option value="144">144p</option>
+    </select>
+
+    <div
+        id="qualityStatus"
+        class="quality-status"
+    >
+        Auto
+    </div>
+
+</div>
+
+        <div class="info">
+
+            <div
+                id="title"
+                class="title"
+            ></div>
+
+            <div
+                id="description"
+                class="description"
+            ></div>
+
+        </div>
+
+        <button
+            id="centerControl"
+            class="center-control"
+        >
+            ▶
+        </button>
+
+        <div class="actions">
+
+            <button class="action">
+                ❤️
+            </button>
+
+            <button class="action">
+                💬
+            </button>
+
+            <button class="action">
+                ↗
+            </button>
+
+        </div>
+
+        <div
+            id="loader"
+            class="loader"
+        ></div>
+
+    </section>
+
+</div>
+
+<div id="globalLayout"></div>
+
+</script><script src="/server/script/home-page.js"></script>
+<script src="/server/script/shorts.js"></script>
+</body>
+</html>
