@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status Roblox - Roblox Indonesia</title>
+
+<script>
+// ========================================
+// VALIDASI WAKTU URL (MENIT)
+// ========================================
+
+const params = new URLSearchParams(location.search);
+
+const waktuURL = params.get("time");
+
+const sekarang = new Date();
+
+const waktuSekarang =
+    sekarang.getFullYear() + "-" +
+    String(sekarang.getMonth() + 1).padStart(2, "0") + "-" +
+    String(sekarang.getDate()).padStart(2, "0") + "T" +
+    String(sekarang.getHours()).padStart(2, "0") + ":" +
+    String(sekarang.getMinutes()).padStart(2, "0");
+
+const waktuTarget = waktuURL
+    ? new Date(waktuURL)
+    : null;
+
+const waktuCocok =
+    waktuTarget &&
+    !isNaN(waktuTarget.getTime()) &&
+    waktuTarget.getFullYear() === sekarang.getFullYear() &&
+    waktuTarget.getMonth() === sekarang.getMonth() &&
+    waktuTarget.getDate() === sekarang.getDate() &&
+    waktuTarget.getHours() === sekarang.getHours() &&
+    waktuTarget.getMinutes() === sekarang.getMinutes();
+
+if (!waktuCocok) {
+    location.replace("/404.html");
+}
+</script>
+
+<link rel="stylesheet" href="/server/style/home-page.css">
+<link rel="stylesheet" href="/status.roblox.com/status.css">
+
+<body>
+<main class="status-container">
+
+    <section class="status-header">
+        <div>
+            <h1>Status Roblox</h1>
+            <p>Pantau kondisi layanan Roblox secara langsung.</p>
+        </div>
+
+        <button id="refreshStatus" type="button">
+            ↻ Perbarui
+        </button>
+    </section>
+
+    <!-- STATUS KESELURUHAN -->
+
+    <section class="status-overall" id="overallStatus">
+        <div class="status-loading">
+            Memuat status Roblox...
+        </div>
+    </section>
+
+    <!-- PEMBARUAN -->
+
+    <div class="status-updated">
+        <span id="lastUpdated">Memuat informasi...</span>
+        <span id="connectionStatus"></span>
+    </div>
+
+    <!-- KOMPONEN -->
+
+    <section class="status-section">
+
+        <h2>Status Layanan</h2>
+
+        <div id="componentsList" class="components-list">
+            <p>Memuat layanan Roblox...</p>
+        </div>
+
+    </section>
+
+        <div id="menuDropdown" class="sidebar">
+        <section class="status-section">
+        <div id="activeIncidents"></div>
+        </section>
+        <section class="status-section">
+        <div id="maintenanceList"></div>
+        </section>
+        <section class="status-section">
+        <div id="incidentHistory"></div>
+        </section>
+        </div>
+
+    <footer class="status-footer">
+        <p>
+            Sumber informasi:
+            <a href="https://status.roblox.com/" target="_blank" rel="noopener">
+                Roblox Status
+            </a>
+        </p>
+
+        <p>Data disediakan oleh sistem status resmi Roblox.</p>
+    </footer>
+
+</main>
+<script src="/server/script/home-page.js"></script>
+<script src="/status.roblox.com/status.js"></script>
+</body>
+</html>

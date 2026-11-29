@@ -1,1 +1,179 @@
 
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Status Roblox - Roblox Indonesia</title>
+
+<meta name="description" content="Informasi status layanan Roblox secara langsung, termasuk gangguan, pemeliharaan, dan riwayat insiden.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="theme-color" content="#111214">
+
+<link rel="canonical" href="https://robloxindonesia.github.io/status.roblox.com/">
+
+<link rel="icon" type="image/png" sizes="48x48" href="https://robloxindonesia.github.io/favicon.png">
+<link rel="icon" type="image/svg+xml" href="https://robloxindonesia.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://robloxindonesia.github.io/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Status Roblox - Roblox Indonesia">
+<meta property="og:description" content="Pantau status layanan Roblox secara langsung.">
+<meta property="og:url" content="https://robloxindonesia.github.io/status.roblox.com/">
+<meta property="og:site_name" content="Roblox Indonesia">
+<meta property="og:image" content="https://robloxindonesia.github.io/favicon.png">
+<meta property="og:locale" content="id_ID">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Status Roblox - Roblox Indonesia">
+<meta name="twitter:description" content="Pantau status layanan Roblox secara langsung.">
+<meta name="twitter:image" content="https://robloxindonesia.github.io/favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Status Roblox - Roblox Indonesia",
+  "description": "Informasi status layanan Roblox secara langsung.",
+  "url": "https://robloxindonesia.github.io/status.roblox.com/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Roblox Indonesia",
+    "url": "https://robloxindonesia.github.io/"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="/server/style/home-page.css">
+<link rel="stylesheet" href="/status.roblox.com/status.css">
+
+</head>
+
+<body>
+
+<div id="globalLayout"></div>
+
+<main class="status-container">
+
+    <section class="status-header">
+        <div>
+            <h1>Status Roblox</h1>
+            <p>Pantau kondisi layanan Roblox secara langsung.</p>
+        </div>
+
+        <button id="refreshStatus" type="button">
+            ↻ Perbarui
+        </button>
+    </section>
+
+    <!-- STATUS KESELURUHAN -->
+
+    <section class="status-overall" id="overallStatus">
+        <div class="status-loading">
+            Memuat status Roblox...
+        </div>
+    </section>
+
+    <!-- PEMBARUAN -->
+
+    <div class="status-updated">
+        <span id="lastUpdated">Memuat informasi...</span>
+        <span id="connectionStatus"></span>
+    </div>
+
+    <!-- KOMPONEN -->
+
+    <section class="status-section">
+
+        <h2>Status Layanan</h2>
+
+        <div id="componentsList" class="components-list">
+            <p>Memuat layanan Roblox...</p>
+        </div>
+
+    </section>
+
+    <!-- GANGGUAN AKTIF -->
+
+    <section class="status-section">
+
+        <h2>Gangguan Aktif</h2>
+
+        <div id="activeIncidents">
+            <p>Memuat informasi gangguan...</p>
+        </div>
+
+    </section>
+
+    <!-- PEMELIHARAAN -->
+
+    <section class="status-section">
+
+        <h2>Pemeliharaan Terjadwal</h2>
+
+        <div id="maintenanceList">
+            <p>Memuat informasi pemeliharaan...</p>
+        </div>
+
+    </section>
+
+    <!-- RIWAYAT -->
+
+    <section class="status-section">
+
+        <h2>Riwayat Gangguan</h2>
+
+        <div id="incidentHistory">
+            <p>Memuat riwayat gangguan...</p>
+        </div>
+
+    </section>
+
+<!-- ARSIP RESMI -->
+
+<section class="status-section">
+
+    <div class="history-heading">
+        <div>
+            <h2>Arsip Riwayat Roblox</h2>
+            <p>Riwayat kejadian dari halaman resmi Roblox.</p>
+        </div>
+
+        <a
+            href="https://status.roblox.com/pages/history/59db90dbcdeb2f04dadcf16d"
+            target="_blank"
+            rel="noopener">
+            Buka ↗
+        </a>
+    </div>
+
+    <iframe
+        class="history-frame"
+        src="https://status.roblox.com/pages/history/59db90dbcdeb2f04dadcf16d"
+        title="Arsip Riwayat Status Roblox"
+        loading="lazy">
+    </iframe>
+
+</section>
+
+    <footer class="status-footer">
+        <p>
+            Sumber informasi:
+            <a href="https://status.roblox.com/" target="_blank" rel="noopener">
+                Roblox Status
+            </a>
+        </p>
+
+        <p>Data disediakan oleh sistem status resmi Roblox.</p>
+    </footer>
+
+</main>
+
+<script src="/server/script/home-page.js"></script>
+<script src="/status.roblox.com/status.js"></script>
+
+</body>
+</html>
