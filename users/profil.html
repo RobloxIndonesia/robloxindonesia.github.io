@@ -27,27 +27,11 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Profil - Roblox Indonesia","description":"Profil infomasi data data yang tersimpan halaman akun Roblox.","url":"https://robloxindonesia.github.io/users/profil.html","isPartOf":{"@type":"WebSite","name":"Roblox Indonesia","url":"https://robloxindonesia.github.io/"}}</script>
 
-<link rel="stylesheet" href="/style/profil.css">
-<link rel="stylesheet" href="/style/home-page.css">
+<link rel="stylesheet" href="/server/style/profil.css">
+<link rel="stylesheet" href="/server/style/home-page.css">
 </head>
 <body>
-<div class="header">
-  <div class="header1">
-    <button class="menu-btn" onclick="openMenu()">☰</button>
-    <div id="logo1"></div>
-    <div class="right-icons"><div id="profiles"></div><div class="search">⌕</div></div>
-  </div>
-  <div class="nav">
-    <a id="link1"></a><a id="link2"></a><a id="link3"></a><a id="link4"></a>
-  </div>
-</div>
-
-<div id="menuDropdown" class="sidebar">
-  <div class="close-btn1"><div id="logo2"></div><span class="close-btn" onclick="closeMenu()">×</span></div>
-  <a id="link9"></a><a id="link10"></a><a id="link11"></a><a id="link12"></a>
-  <a id="link13"></a><a id="link14"></a><a id="link15"></a><a id="link16"></a>
-</div>
-<div class="spasi"></div>
+<div id="globalLayout"></div>
 
 <section class="profil">
   <div class="background"><div id="back" class="back back1 back2">
@@ -56,8 +40,8 @@
   <div class="avatar"><img id="avatar"></div>
   <div class="info">
     <h1><span id="displayName">Usermane Tidak Ada</span>
-      <img id="certified" src="/iconsvg/icon.svg" width="20" height="20">
-      <img id="plus" src="/iconsvg/icon.svg" width="20" height="20">
+      <img id="certified" src="/server/svg/icon.svg" width="20" height="20">
+      <img id="plus" src="/server/svg/icon.svg" width="20" height="20">
     </h1>
     <p>@<span id="username">Username Tidak Ada</span></p>
     <div class="statistik">
@@ -87,10 +71,6 @@
 
 <section id="kreasi"><h3>Kreasi</h3><div id="gameList"></div></section>
 
-<div class="footer-links"><a id="link5"></a><a id="link6"></a><a id="link7"></a><a id="link8"></a></div>
-<hr>
-<div id="text1" class="copyright"></div><div id="text2" class="copyright"></div>
-
 <div class="popup" id="popupProfil">
   <div class="card1">
     <h2>Edit Profil</h2>
@@ -107,274 +87,6 @@
   </div>
 </div>
 
-<script src="/script/home-page.js"></script>
-<script>
-(() => {
-  const qs = new URLSearchParams(location.search);
-  const user = qs.get("user");
-  const tanggalURL = qs.get("date");
-  if (!user) return;
-
-  const dataTersedia = [];
-  const usernameSet = new Set([user]);
-  const tanggalSet = new Set();
-  let tanggalArsip = [];
-  let profilScript;
-
-  const $ = id => document.getElementById(id);
-  const namaUser = d => d?.name || d?.username || user;
-  const formatTanggal = (y,m,d) => `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-
-  function buatTanggalArsip() {
-    const now = new Date(), y = now.getFullYear(), m = now.getMonth();
-    const hasil = [];
-    if (now.getDate() >= 16) hasil.push(formatTanggal(y,m+1,16), formatTanggal(y,m+1,1));
-    else hasil.push(formatTanggal(y,m+1,1));
-    for (let i=1;i<24;i++) {
-      const total = y*12+m-i, yy = Math.floor(total/12), mm = total%12+1;
-      hasil.push(formatTanggal(yy,mm,16),formatTanggal(yy,mm,1));
-    }
-    return [...new Set(hasil)];
-  }
-
-  const tambahUsername = u => {
-    if (typeof u === "string" && u && !usernameSet.has(u)) usernameSet.add(u);
-  };
-
-  const tambahHistory = h => Array.isArray(h) && h.forEach(tambahUsername);
-
-  const urlData = (tanggal, username) =>
-    `/users/data/${tanggal}/${encodeURIComponent(username)}.json`;
-
-  function tambahData(tanggal,data) {
-    if (tanggalSet.has(tanggal)) return;
-    tanggalSet.add(tanggal);
-    dataTersedia.push({tanggal,data});
-    dataTersedia.sort((a,b) => b.tanggal.localeCompare(a.tanggal));
-    isiTanggal();
-  }
-
-  function isiTanggal() {
-    const daftar = $("daftarDataProfil");
-    if (!daftar) return;
-    if (!dataTersedia.length) {
-      daftar.innerHTML = '<div class="data-profil-loading">Mencari data profil...</div>';
-      return;
-    }
-    daftar.textContent = "";
-    const frag = document.createDocumentFragment();
-
-    for (const item of dataTersedia) {
-      const data = item.data, aktif = item.tanggal === window.__profilTanggal;
-      const usernameArsip = namaUser(data);
-      const robloxURL = data.avatarHeadshotUrl || "";
-      const githubURL = data.id
-        ? `https://robloxindonesia.github.io/users/data/${item.tanggal}/assets/${encodeURIComponent(usernameArsip)}/${data.id}-${encodeURIComponent(usernameArsip)}-headshot.png`
-        : "";
-      const localURL = data.id
-        ? `data/${item.tanggal}/assets/${encodeURIComponent(usernameArsip)}/${data.id}-${encodeURIComponent(usernameArsip)}-headshot.png`
-        : "";
-
-      const div = document.createElement("div");
-      div.className = `data-profil-item${aktif ? " aktif" : ""}`;
-
-      const avatar = new Image();
-      avatar.className = "data-profil-avatar";
-      avatar.alt = data.displayName || usernameArsip;
-      avatar.dataset.tahap = robloxURL ? "roblox" : githubURL ? "github" : localURL ? "local" : "gagal";
-      avatar.src = robloxURL || githubURL || localURL || "/img/background.png";
-      avatar.onerror = function() {
-        if (this.dataset.tahap === "roblox" && githubURL) {
-          this.dataset.tahap = "github"; this.src = githubURL;
-        } else if (this.dataset.tahap === "github" && localURL) {
-          this.dataset.tahap = "local"; this.src = localURL;
-        } else {
-          this.onerror = null; this.src = "/img/background.png";
-        }
-      };
-
-      const info = document.createElement("div");
-      info.className = "data-profil-info";
-      info.innerHTML = `<div class="data-profil-nama"></div><div class="data-profil-username"></div><div class="data-profil-tanggal">Data ${item.tanggal}</div>`;
-      info.children[0].textContent = data.displayName || usernameArsip;
-      info.children[1].textContent = `@${usernameArsip}`;
-
-      const button = document.createElement("button");
-      button.className = "data-profil-button";
-      button.textContent = aktif ? "Aktif" : "Lihat";
-      button.onclick = e => { e.stopPropagation(); bukaDataProfil(item.tanggal); };
-
-      div.append(avatar,info,button);
-      div.onclick = () => bukaDataProfil(item.tanggal);
-      frag.appendChild(div);
-    }
-    daftar.appendChild(frag);
-  }
-
-  async function ambilData(tanggal,username) {
-    try {
-      const r = await fetch(urlData(tanggal,username), {cache:"no-cache"});
-      return r.ok ? r.json() : null;
-    } catch { return null; }
-  }
-
-  async function cariDataID(id) {
-    if (!id) return null;
-    try {
-      const r = await fetch(`/users/data/id/${encodeURIComponent(id)}.json`, {cache:"no-cache"});
-      return r.ok ? r.json() : null;
-    } catch { return null; }
-  }
-
-  async function muatUsernameHistory(id) {
-    if (!id) return;
-    const data = await cariDataID(id);
-    if (!data) return;
-    if (Array.isArray(data.usernameHistory)) {
-      window.__usernameHistory = data.usernameHistory;
-      tambahHistory(data.usernameHistory);
-    }
-    window.__profilID = id;
-  }
-
-  async function cariDataDenganUsername(tanggal) {
-    for (const usernameCari of usernameSet) {
-      const data = await ambilData(tanggal,usernameCari);
-      if (data) {
-        tambahUsername(data.name); tambahUsername(data.username);
-        return {data,username:usernameCari};
-      }
-    }
-    return null;
-  }
-
-  async function ikutiRantaiArsip(tanggalAwal,dataAwal) {
-    let tanggal = tanggalAwal, data = dataAwal, username = namaUser(data);
-    const dicek = new Set();
-
-    while (!dicek.has(tanggal)) {
-      dicek.add(tanggal);
-      tambahData(tanggal,data);
-
-      const sebelum = typeof data["arsip-sebelum"] === "string" ? data["arsip-sebelum"].trim() : "";
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(sebelum) || sebelum === tanggal) break;
-
-      const coba = [...new Set([username,data.name,data.username,user,...usernameSet])].filter(Boolean);
-      let lama = null, ditemukan = null;
-      for (const u of coba) {
-        lama = await ambilData(sebelum,u);
-        if (lama) { ditemukan=u; break; }
-      }
-      if (!lama) break;
-
-      tambahUsername(lama.name); tambahUsername(lama.username);
-      username = namaUser(lama) || ditemukan;
-      tanggal = sebelum;
-      data = lama;
-    }
-  }
-
-  function muatProfilJS() {
-    profilScript?.remove();
-    profilScript = document.createElement("script");
-    profilScript.src = "/script/profil.js?t=" + Date.now();
-    profilScript.dataset.profilScript = "true";
-    document.body.appendChild(profilScript);
-  }
-
-  async function bukaDataTanggal(tanggal) {
-    const hasil = await cariDataDenganUsername(tanggal);
-    if (!hasil) return false;
-
-    const {data} = hasil;
-    window.__profilTanggal = tanggal;
-    window.__profilData = data;
-    window.__usernameHistory = window.__usernameHistory || [];
-
-    if (data.id) await muatUsernameHistory(data.id);
-    await ikutiRantaiArsip(tanggal,data);
-    isiTanggal();
-    muatProfilJS();
-    return true;
-  }
-
-  async function cariDataTerbaru() {
-    for (const tanggal of tanggalArsip) {
-      if (await bukaDataTanggal(tanggal)) return tanggal;
-    }
-    return null;
-  }
-
-  async function cariDataURL() {
-    if (!tanggalURL || !/^\d{4}-\d{2}-\d{2}$/.test(tanggalURL)) return false;
-    const [y,m,d] = tanggalURL.split("-").map(Number);
-    const tanggal = formatTanggal(y,m,d >= 16 ? 16 : 1);
-    return bukaDataTanggal(tanggal);
-  }
-
-  async function cekTanggalLain() {
-    for (const tanggal of tanggalArsip) {
-      if (tanggalSet.has(tanggal)) continue;
-      const hasil = await cariDataDenganUsername(tanggal);
-      if (!hasil) continue;
-      tambahUsername(hasil.data.name);
-      tambahUsername(hasil.data.username);
-      tambahData(tanggal,hasil.data);
-    }
-  }
-
-  async function bukaDataProfil(tanggal) {
-    if (tanggal === window.__profilTanggal) return;
-    const item = dataTersedia.find(x => x.tanggal === tanggal);
-    if (!item) return;
-
-    window.__profilTanggal = item.tanggal;
-    window.__profilData = item.data;
-    tambahUsername(item.data.name);
-    tambahUsername(item.data.username);
-
-    const url = new URL(location.href);
-    url.searchParams.set("user",user);
-    url.searchParams.set("date",tanggal);
-    history.pushState({}, "", url);
-
-    isiTanggal();
-    if (item.data.id && item.data.id !== window.__profilID) {
-      await muatUsernameHistory(item.data.id);
-    }
-    muatProfilJS();
-  }
-
-  $("shareProfil")?.addEventListener("click", async () => {
-    const username = new URLSearchParams(location.search).get("user");
-    if (!username) return;
-    const url = `https://rblxid.github.io/users/share/${encodeURIComponent(username)}/`;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({title:`Profil Roblox ${username}`,url});
-        return;
-      } catch (e) {
-        if (e.name === "AbortError") return;
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(url);
-      alert("Link profil berhasil disalin.");
-    } catch {
-      prompt("Salin link profil:",url);
-    }
-  });
-
-  tanggalArsip = buatTanggalArsip();
-
-  (async () => {
-    let tanggalUtama = tanggalURL ? await cariDataURL() : false;
-    if (!tanggalUtama) tanggalUtama = await cariDataTerbaru();
-    if (tanggalUtama) void cekTanggalLain();
-  })();
-})();
-</script>
+<script src="/server/script/home-page.js"></script><script src="/server/script/profiles.js"></script>
 </body>
 </html>
