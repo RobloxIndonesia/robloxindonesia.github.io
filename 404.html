@@ -50,7 +50,7 @@
 ========================= -->
 
 <link rel="stylesheet"
-      href="/style/home-page.css">
+      href="/server/style/home-page.css">
 
 
 <!-- =========================
@@ -221,12 +221,21 @@
 
 </head>
 <body>
-    
-<div class="header">
+    <div class="header">
   <div class="header1">
     <button class="menu-btn" onclick="openMenu()">☰</button>
     <div id="logo1"></div>
-    <div class="right-icons"><div id="profiles"></div><div class="search">⌕</div></div>
+<div class="right-icons">
+    <div id="profiles"></div>
+    <button
+        type="button"
+        class="search"
+        id="searchOpen"
+        aria-label="Cari di Roblox Indonesia"
+        aria-expanded="false"
+        aria-controls="searchPanel"
+    >⌕</button>
+</div>
   </div>
   <div class="nav">
     <a id="link1"></a><a id="link2"></a><a id="link3"></a><a id="link4"></a>
@@ -237,6 +246,66 @@
   <div class="close-btn1"><div id="logo2"></div><span class="close-btn" onclick="closeMenu()">×</span></div>
   <a id="link9"></a><a id="link10"></a><a id="link11"></a><a id="link12"></a>
   <a id="link13"></a><a id="link14"></a><a id="link15"></a><a id="link16"></a>
+</div>
+<!-- PANEL PENCARIAN -->
+<div id="searchPanel" class="search-overlay" hidden>
+    <div class="search-box" role="dialog"
+         aria-modal="true"
+         aria-labelledby="searchTitle">
+
+        <div class="search-heading">
+            <h2 id="searchTitle">Cari Roblox Indonesia</h2>
+            <button type="button"
+                    id="searchClose"
+                    class="search-close"
+                    aria-label="Tutup pencarian">×</button>
+        </div>
+
+        <form id="searchForm" role="search">
+            <div class="search-input-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Cari username, game, berita..."
+                    autocomplete="off"
+                    aria-label="Kata kunci pencarian"
+                >
+                <button type="button"
+                        id="searchClear"
+                        aria-label="Hapus pencarian">×</button>
+            </div>
+
+            <select id="searchCategory"
+                    aria-label="Kategori pencarian">
+                <option value="semua">Semua kategori</option>
+                <option value="Game">Game</option>
+                <option value="Username">Username</option>
+                <option value="Komunitas">Komunitas</option>
+                <option value="Marketplace">Marketplace</option>
+                <option value="Berita">Berita</option>
+                <option value="Halaman sejarah">Halaman sejarah</option>
+            </select>
+        </form>
+
+        <div class="search-result-heading">
+            <span id="searchResultTitle">Mulai pencarian</span>
+            <span id="searchResultCount"></span>
+        </div>
+
+        <div id="searchResults"
+             class="search-results"
+             aria-live="polite">
+            <p class="search-hint">
+                Ketik username, nama game, berita, atau halaman
+                yang ingin kamu temukan.
+            </p>
+        </div>
+
+        <div class="search-footer">
+            Pencarian Roblox Indonesia
+        </div>
+    </div>
 </div>
 <div class="spasi"></div>
 
@@ -252,6 +321,6 @@
 <hr>
 <div id="text1" class="copyright"></div><div id="text2" class="copyright"></div>
 
-<script src="/script/home-page.js"></script>
+<script src="/server/script/home-page.js"></script>
 </body>
 </html>
