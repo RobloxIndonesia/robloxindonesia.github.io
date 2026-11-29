@@ -1,1 +1,689 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Link Roblox - Roblox Indonesia</title>
+
+<script>
+(() => {
+
+    const params = location.search;
+
+    // Jika tidak ada parameter, jangan dialihkan
+    if (!params) return;
+
+    // Domain alternatif
+    const target =
+        "https://rblxid.github.io/link" + params;
+
+    // Alihkan dengan seluruh parameter
+    location.replace(target);
+
+})();
+</script>
+
+<meta name="description" content="Buat dan bagikan link Profile dan Item Roblox dengan Roblox Indonesia.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="theme-color" content="#111214">
+
+<link rel="canonical" href="https://robloxindonesia.github.io/link/">
+
+<link rel="icon" type="image/png" sizes="48x48" href="https://robloxindonesia.github.io/favicon.png">
+<link rel="icon" type="image/svg+xml" href="https://robloxindonesia.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://robloxindonesia.github.io/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Link Roblox - Roblox Indonesia">
+<meta property="og:description" content="Buat dan bagikan link Roblox dengan mudah.">
+<meta property="og:url" content="https://robloxindonesia.github.io/link/">
+<meta property="og:site_name" content="Roblox Indonesia">
+<meta property="og:image" content="https://robloxindonesia.github.io/favicon.png">
+<meta property="og:locale" content="id_ID">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Link Roblox - Roblox Indonesia">
+<meta name="twitter:description" content="Generator link Roblox Indonesia.">
+<meta name="twitter:image" content="https://robloxindonesia.github.io/favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Link Roblox - Roblox Indonesia",
+  "description": "Buat dan bagikan link Roblox.",
+  "url": "https://robloxindonesia.github.io/link/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Roblox Indonesia",
+    "url": "https://robloxindonesia.github.io/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Roblox Indonesia",
+  "url": "https://robloxindonesia.github.io/"
+}
+</script>
+
+<link rel="stylesheet" href="/server/style/home-page.css">
+
+<style>
+/* =====================================
+   LINK GENERATOR
+===================================== */
+
+.link-container {
+    width: min(100% - 30px, 650px);
+    margin: 35px auto;
+    color: #f5f5f5;
+}
+
+.link-heading {
+    margin-bottom: 25px;
+}
+
+.link-heading h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.link-heading p {
+    color: #a4a5ad;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.link-panel {
+    background: #191a20;
+    border: 1px solid #30313a;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.link-panel h3 {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.link-label {
+    display: block;
+    font-size: 13px;
+    color: #c2c3cb;
+    margin-bottom: 8px;
+}
+
+.link-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    border: 1px solid #383a44;
+    border-radius: 9px;
+    background: #111214;
+    color: white;
+    padding: 0 13px;
+    outline: none;
+    font-size: 14px;
+}
+
+.link-input:focus {
+    border-color: #5276ff;
+}
+
+.link-group {
+    margin-bottom: 18px;
+}
+
+.link-button {
+    width: 100%;
+    min-height: 45px;
+    border: none;
+    border-radius: 9px;
+    background: #335fff;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-button:active {
+    opacity: 0.8;
+}
+
+.link-results {
+    display: none;
+    margin-top: 20px;
+}
+
+.link-result {
+    background: #111214;
+    border: 1px solid #343640;
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 13px;
+}
+
+.link-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.link-result-header strong {
+    font-size: 13px;
+}
+
+.link-result-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.link-result-value input {
+    min-width: 0;
+    flex: 1;
+    height: 39px;
+    padding: 0 9px;
+    background: #191a20;
+    border: 1px solid #343640;
+    border-radius: 7px;
+    color: #cbd4ff;
+    font-size: 12px;
+}
+
+.link-copy {
+    border: none;
+    border-radius: 7px;
+    background: #303d69;
+    color: white;
+    padding: 10px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.link-status {
+    min-height: 20px;
+    margin-top: 13px;
+    font-size: 13px;
+    color: #8eafff;
+}
+
+.link-info {
+    color: #999ba6;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.link-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: #26365e;
+    color: #a9bdff;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+    .link-container {
+        margin-top: 22px;
+    }
+
+    .link-panel {
+        padding: 17px;
+    }
+
+    .link-heading h2 {
+        font-size: 23px;
+    }
+}
+
+.link-container {
+    width: min(100% - 30px, 650px);
+    margin: 35px auto;
+    color: #222;
+}
+
+.link-heading h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.link-heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.link-panel {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.link-panel h3 {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.link-label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.link-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #f7f7f7;
+    color: #222;
+    padding: 0 13px;
+    outline: none;
+    font-size: 14px;
+}
+
+.link-input:focus {
+    border-color: #335fff;
+}
+
+.link-button {
+    width: 100%;
+    min-height: 45px;
+    border: none;
+    border-radius: 9px;
+    background: #335fff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-result {
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 13px;
+}
+
+.link-result-value input {
+    min-width: 0;
+    flex: 1;
+    height: 39px;
+    padding: 0 9px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    color: #335fff;
+    font-size: 12px;
+}
+
+.link-copy {
+    border: none;
+    border-radius: 7px;
+    background: #335fff;
+    color: white;
+    padding: 10px 13px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.link-info {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.link-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: #edf1ff;
+    color: #335fff;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="globalLayout"></div>
+
+<main>
+
+<div class="link-container">
+    <div class="link-heading">
+        <h2>Generator Link Roblox</h2>
+        <p>
+            Buat link Profile dan Item Roblox dengan format
+            URL biasa atau kode pendek 6 karakter.
+        </p>
+    </div>
+
+    <section class="link-panel">
+        <h3>Buat Link Baru</h3>
+        <div class="link-group">
+            <label class="link-label" for="linkType">Jenis Link</label>
+            <select class="link-input" id="linkType">
+                <option value="profile">Profile Roblox</option>
+                <option value="item">Item Roblox</option>
+            </select>
+        </div>
+
+        <div class="link-group">
+            <label class="link-label" for="linkID">ID Roblox</label>
+
+            <input
+                class="link-input"
+                type="text"
+                id="linkID"
+                inputmode="numeric"
+                placeholder="Masukkan ID Roblox"
+                autocomplete="off"
+            >
+        </div>
+
+        <button class="link-button" type="button" onclick="generateLink()">Buat Link Roblox</button>
+
+        <div class="link-status" id="linkStatus"></div>
+
+        <div class="link-results" id="linkResults">
+
+            <div class="link-result">
+
+                <div class="link-result-header">
+                    <strong>1. Link Standar</strong>
+                </div>
+
+                <div class="link-result-value">
+
+                    <input id="normalLink" readonly>
+
+                    <button
+                        class="link-copy"
+                        onclick="copyLink('normalLink')">
+                        Salin
+                    </button>
+
+                </div>
+
+            </div>
+            
+            <div class="link-result">
+
+                <div class="link-result-header">
+                    <strong>2. Link Pendek</strong>
+                </div>
+
+                <div class="link-result-value">
+
+                    <input id="shortLink" readonly>
+
+                    <button
+                        class="link-copy"
+                        onclick="copyLink('shortLink')">
+                        Salin
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="link-result">
+
+                <div class="link-result-header">
+                    <strong>3. Link Kode</strong>
+                </div>
+
+                <div class="link-result-value">
+
+                    <input id="engkripsiLink" readonly>
+
+                    <button
+                        class="link-copy"
+                        onclick="copyLink('engkripsiLink')">
+                        Salin
+                    </button>
+
+                </div>
+
+                <p class="link-info">
+                    Kode menggunakan transformasi Base62
+                    dengan panjang tetap 6 karakter.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="link-panel">
+
+        <h3>Informasi Link</h3>
+
+        <p class="link-info">
+            <strong>Link Standar</strong><br>
+            /link?type=profile&id=123456
+        </p>
+
+        <p class="link-info">
+            <strong>Link Pendek</strong><br>
+            /link?pr=123456
+        </p>
+        
+        <p class="link-info">
+            <strong>Link Kode</strong><br>
+            /link?code=pr.aB7xQ2
+        </p>
+
+        <p class="link-info">
+            Prefix kode:
+            <br>pr = Profile
+            <br>it = Item
+        </p>
+
+    </section>
+
+</div>
+
+</main>
+
+<script src="/server/script/home-page.js"></script>
+
+<script>
+
+// =====================================
+// KONFIGURASI BASE62
+// =====================================
+
+const CHARSET =
+    "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const BASE = 62n;
+const MAX = BASE ** 6n;
+
+const KEY = 987654321n;
+
+// =====================================
+// ENKRIPSI ID
+// =====================================
+
+function encryptID(id) {
+
+    const number = BigInt(id);
+
+    if (number < 0n || number >= MAX) {
+        throw new Error("ID melebihi kapasitas 6 karakter");
+    }
+
+    let value = (number + KEY) % MAX;
+
+    let result = "";
+
+    do {
+
+        result =
+            CHARSET[Number(value % BASE)] + result;
+
+        value /= BASE;
+
+    } while (value > 0n);
+
+    return result.padStart(6, "0");
+}
+
+// =====================================
+// DEKRIPSI ID
+// =====================================
+
+function decryptID(code) {
+
+    if (!/^[0-9a-zA-Z]{6}$/.test(code)) {
+        throw new Error("Kode tidak valid");
+    }
+
+    let value = 0n;
+
+    for (const char of code) {
+
+        value =
+            value * BASE +
+            BigInt(CHARSET.indexOf(char));
+
+    }
+
+    value =
+        (value - KEY + MAX) % MAX;
+
+    return value.toString();
+}
+
+// =====================================
+// GENERATOR LINK
+// =====================================
+
+function generateLink() {
+
+    const type =
+        document.getElementById("linkType").value;
+
+    const id =
+        document.getElementById("linkID").value.trim();
+
+    const status =
+        document.getElementById("linkStatus");
+
+    const results =
+        document.getElementById("linkResults");
+
+    results.style.display = "none";
+
+    try {
+
+        if (!/^\d+$/.test(id)) {
+            throw new Error("Masukkan ID Roblox yang valid.");
+        }
+
+        if (BigInt(id) >= MAX) {
+            throw new Error("ID melebihi kapasitas kode 6 karakter.");
+        }
+
+        // Prefix jenis link
+        const prefix = {
+            profile: "pr",
+            item: "it"
+        };
+
+        // Enkripsi ID
+        const encrypted = encryptID(id);
+
+        // Format link standar
+        const normal =
+            `https://rblxid.github.io/link?type=${type}&id=${id}`;
+
+        // Format link pendek
+        const short =
+            `rblxid.github.io/link?${prefix[type]}=${id}`;
+            
+        // Format link code
+        const engkripsi =
+            `rblxid.github.io/link?code=${prefix[type]}.${encrypted}`;
+
+        // Validasi hasil enkripsi
+        if (decryptID(encrypted) !== id) {
+            throw new Error("Verifikasi kode gagal.");
+        }
+
+        // Tampilkan hasil
+        document.getElementById("normalLink").value = normal;
+        document.getElementById("shortLink").value = short;
+        
+document.getElementById("engkripsiLink").value = engkripsi;
+
+        results.style.display = "block";
+
+        status.textContent =
+            "Link berhasil dibuat dan kode berhasil diverifikasi.";
+
+    } catch (error) {
+
+        status.textContent = error.message;
+
+    }
+
+}
+
+// =====================================
+// SALIN LINK
+// =====================================
+
+async function copyLink(elementID) {
+
+    const input = document.getElementById(elementID);
+
+    try {
+
+        await navigator.clipboard.writeText(input.value);
+
+        document.getElementById("linkStatus").textContent =
+            "Link berhasil disalin!";
+
+    } catch (error) {
+
+        input.select();
+
+        document.execCommand("copy");
+
+        document.getElementById("linkStatus").textContent =
+            "Link berhasil disalin.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
