@@ -625,11 +625,11 @@ function generateLink() {
 
         // Format link pendek
         const short =
-            `rblxid.github.io/link?${prefix[type]}=${id}`;
+            `https://rblxid.github.io/link?${prefix[type]}=${id}`;
             
         // Format link code
         const engkripsi =
-            `rblxid.github.io/link?code=${prefix[type]}.${encrypted}`;
+            `https://rblxid.github.io/link?code=${prefix[type]}.${encrypted}`;
 
         // Validasi hasil enkripsi
         if (decryptID(encrypted) !== id) {
