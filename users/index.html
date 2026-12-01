@@ -61,7 +61,7 @@ function arsip(u){
 
 function gambar(u,nama){
   const a=u.avatarHeadshotUrl||"",t=arsip(u),n=encodeURIComponent(u.name||""),
-  l=u.id&&u.name&&t?`/server/users/data/${t}/assets/${n}/${u.id}-${n}-headshot.png`:"",
+  l=u.id&&u.name&&t?`/users/data/${t}/assets/${n}/${u.id}-${n}-headshot.png`:"",
   i=new Image(70,70);
   i.className="img";i.alt=nama;i.loading="lazy";i.src=a||l;
   i.onerror=()=>{i.onerror=null;if(a&&l)i.src=l};
@@ -96,10 +96,10 @@ function cari(q){
   tampil(semua.slice(0,jumlah));
 }
 
-fetch("/server/users/data/users.json")
+fetch("/users/data/users.json")
 .then(r=>{if(!r.ok)throw Error("Gagal memuat users.json: HTTP "+r.status);return r.json()})
 .then(d=>Promise.all((d.users||[]).map(n=>
-  fetch(`/server/users/user/${encodeURIComponent(n)}.json`)
+  fetch(`/users/user/${encodeURIComponent(n)}.json`)
   .then(r=>r.ok?r.json():null).catch(()=>null))))
 .then(all=>{
   // Hapus duplikat berdasarkan ID, ambil data terbaru
