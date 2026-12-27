@@ -47,83 +47,180 @@
 
 <script src="/server/script/home-page.js"></script>
 <script>
-const $=id=>document.getElementById(id),hasil=$("hasil"),PER=20,
-lc=s=>(s||"").toLowerCase(),
-ts=u=>u.copiedAt?new Date(u.copiedAt).getTime():0;
-let users=[],semua=[],jumlah=PER;
+const $ = id => document.getElementById(id);
+const hasil = $("hasil");
 
-// Tanggal arsip: hari 1-15 => 01, hari 16+ => 16
-function arsip(u){
-  const d=new Date(u.copiedAt);
-  if(!u.copiedAt||isNaN(d))return"";
-  return`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${d.getUTCDate()>=16?"16":"01"}`;
-}
+const API_BASE =
+  "https://diploma-among-undertaken-alignment.trycloudflare.com";
 
-function gambar(u,nama){
-  const a=u.avatarHeadshotUrl||"",t=arsip(u),n=encodeURIComponent(u.name||""),
-  l=u.id&&u.name&&t?`/users/data/${t}/assets/${n}/${u.id}-${n}-headshot.png`:"",
-  i=new Image(70,70);
-  i.className="img";i.alt=nama;i.loading="lazy";i.src=a||l;
-  i.onerror=()=>{i.onerror=null;if(a&&l)i.src=l};
-  return i;
-}
+let timer = null;
+let controller = null;
+let lastKeyword = "";
+let waiting = false;
 
-function tampil(data){
-  const f=document.createDocumentFragment();
-  data.forEach(u=>{
-    const n=u.name||"",nama=u.displayName||n,a=document.createElement("a");
-    a.href="profil.html?user="+encodeURIComponent(n.toLowerCase());
-    a.style.cssText="text-decoration:none;color:#000";
-    a.innerHTML='<div class="user"><div class="info"><h3></h3><p></p></div></div>';
-    const d=a.firstChild,h=d.querySelector("h3");
-    h.textContent=nama;
-    d.querySelector("p").textContent="@"+n;
-    if(u.hasVerifiedBadge===true){
-      const v=new Image(15,15);v.src="/server/svg/certified.svg";v.alt="Verified";
-      h.append(" ",v);
-    }
-    d.prepend(gambar(u,nama));
-    f.append(a);
-  });
-  hasil.append(f);
-}
+async function tampil(data) {
+  hasil.innerHTML = "";
 
-function cari(q){
-  q=lc(q).trim();
-  semua=q?users.filter(u=>lc(u.displayName).includes(q)||lc(u.name||u.username).includes(q)):users;
-  jumlah=PER;
-  hasil.innerHTML="";
-  tampil(semua.slice(0,jumlah));
-}
+  const ids = data
+    .map(u => u.id)
+    .filter(Boolean);
 
-fetch("/users/data/users.json")
-.then(r=>{if(!r.ok)throw Error("Gagal memuat users.json: HTTP "+r.status);return r.json()})
-.then(d=>Promise.all((d.users||[]).map(n=>
-  fetch(`/users/user/${encodeURIComponent(n)}.json`)
-  .then(r=>r.ok?r.json():null).catch(()=>null))))
-.then(all=>{
-  // Hapus duplikat berdasarkan ID, ambil data terbaru
-  const m=new Map();
-  all.filter(Boolean).forEach(u=>{
-    const k=u.id?String(u.id):"username:"+lc(u.name||u.username),o=m.get(k);
-    if(!o||ts(u)>=ts(o))m.set(k,u);
-  });
-  users=[...m.values()].sort((a,b)=>
-    (a.displayName||a.name||"").localeCompare(b.displayName||b.name||"","id",{sensitivity:"base"}));
-  const q=new URLSearchParams(location.search).get("search")||"";
-  $("search").value=q;
-  cari(q);
-})
-.catch(e=>{console.error(e);hasil.innerHTML="<p>Data pengguna gagal dimuat.</p>"});
+  let avatars = {};
 
-$("search").addEventListener("input",e=>cari(e.target.value));
+  try {
+const url =
+  `${API_BASE}/api/v1/user/headshots?userIds=${ids.join(",")}`;
+  
+    const response = await fetch(url);
+    const result = await response.json();
 
-addEventListener("scroll",()=>{
-  if(innerHeight+scrollY>=document.body.offsetHeight-100&&jumlah<semua.length){
-    const lama=jumlah;jumlah+=PER;
-    tampil(semua.slice(lama,jumlah));
+    (result.data || []).forEach(item => {
+      avatars[item.targetId] = item.imageUrl;
+    });
+  } catch (err) {
+    console.error("Gagal mengambil avatar:", err);
   }
-},{passive:true});
+
+  const fragment = document.createDocumentFragment();
+
+  data.forEach(u => {
+    const n = u.name || "";
+    const nama = u.displayName || n;
+
+    const a = document.createElement("a");
+    a.href = "profil/index.html?user=" + encodeURIComponent(n.toLowerCase());
+    a.style.cssText = "text-decoration:none;color:#000";
+
+    const user = document.createElement("div");
+    user.className = "user";
+
+    const img = new Image(70, 70);
+    img.className = "img";
+    img.alt = nama;
+    img.loading = "lazy";
+    img.src = avatars[u.id] || "";
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = nama;
+
+    if (u.hasVerifiedBadge === true) {
+      const verified = new Image(15, 15);
+      verified.src = "/server/svg/certified.svg";
+      verified.alt = "Verified";
+      h3.append(" ", verified);
+    }
+
+    const p = document.createElement("p");
+    p.textContent = "@" + n;
+
+    info.append(h3, p);
+    user.append(img, info);
+    a.append(user);
+
+    fragment.append(a);
+  });
+
+  hasil.append(fragment);
+}
+
+async function cari(keyword) {
+  keyword = keyword.trim();
+
+  if (controller) {
+    controller.abort();
+    controller = null;
+  }
+
+  if (!keyword) {
+    hasil.innerHTML = "";
+    lastKeyword = "";
+    return;
+  }
+
+  if (keyword.length < 3) {
+    hasil.textContent = "Masukkan minimal 3 karakter.";
+    return;
+  }
+
+  if (keyword.toLowerCase() === lastKeyword.toLowerCase()) {
+    return;
+  }
+
+  if (waiting) {
+    hasil.textContent = "Tunggu sebelum melakukan pencarian berikutnya.";
+    return;
+  }
+
+  lastKeyword = keyword;
+  waiting = true;
+
+  controller = new AbortController();
+  hasil.textContent = "Mencari pengguna...";
+
+  try {
+    const url =
+      `${API_BASE}/api/v1/user/search?keyword=${encodeURIComponent(keyword)}&limit=10`;
+
+    const response = await fetch(url, {
+      signal: controller.signal
+    });
+
+    const result = await response.json();
+
+    if ($("search").value.trim() !== keyword) return;
+
+    if (response.status === 429) {
+      lastKeyword = "";
+
+      hasil.textContent =
+        result.message || "Roblox membatasi pencarian. Silakan tunggu.";
+
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    if (!result.data || result.data.length === 0) {
+      hasil.textContent = "Pengguna tidak ditemukan.";
+      return;
+    }
+
+    tampil(result.data);
+
+  } catch (err) {
+    if (err.name === "AbortError") return;
+
+    console.error(err);
+    lastKeyword = "";
+    hasil.textContent = "Gagal mencari pengguna. Coba lagi.";
+
+  } finally {
+    waiting = false;
+  }
+}
+
+$("search").addEventListener("input", e => {
+  clearTimeout(timer);
+
+  const keyword = e.target.value;
+
+  timer = setTimeout(() => {
+    cari(keyword);
+  }, 1500);
+});
+
+const awal = new URLSearchParams(location.search).get("search") || "";
+
+$("search").value = awal;
+
+if (awal) {
+  cari(awal);
+}
 </script>
 </body>
 </html>
