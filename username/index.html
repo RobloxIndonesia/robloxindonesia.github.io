@@ -1,1 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simpang Username Roblox - Roblox Indonesia</title>
+<meta name="description" content="Cari dan lihat informasi simpan halaman username Roblox di Roblox Indonesia.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#202124">
+<link rel="canonical" href="https://robloxindonesia.github.io/users/">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simpang Username Roblox - Roblox Indonesia">
+<meta property="og:description" content="Cari dan lihat informasi simpan halaman username Roblox di Roblox Indonesia.">
+<meta property="og:url" content="https://robloxindonesia.github.io/users/">
+<meta property="og:site_name" content="Roblox Indonesia">
+<meta property="og:image" content="https://robloxindonesia.github.io/favicon.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Simpang Username Roblox - Roblox Indonesia","description":"Cari dan lihat informasi simpan halaman username Roblox di Roblox Indonesia.","url":"https://robloxindonesia.github.io/users/","isPartOf":{"@id":"https://robloxindonesia.github.io/#website"}},
+{"@type":"WebSite","@id":"https://robloxindonesia.github.io/#website","name":"Roblox Indonesia","url":"https://robloxindonesia.github.io/"}]}
+</script>
+<link rel="stylesheet" href="/server/style/home-page.css">
+<style>
+.search1{padding:15px;background:#fff;border-bottom:1px solid #ddd}
+.search1 h2{margin:0 0 10px}
+.search1 input{width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+.user{display:flex;align-items:center;gap:15px;padding:15px;background:#fff;border-bottom:1px solid #eee}
+.user .img{width:70px;height:70px;border-radius:50%}
+.user h3 img{width:15px;height:15px}
+.info h3{margin:0}
+.info p{margin:4px 0;color:#666}
+</style>
+</head>
+<body>
+<div id="globalLayout"></div>
 
+<div class="search1">
+<h2>Pencarian Arsip Pengguna</h2>
+<input type="text" id="search" placeholder="Cari pengguna">
+<div id="hasil"></div>
+</div>
+
+<script src="/server/script/home-page.js"></script>
+<script>
+const $=id=>document.getElementById(id),hasil=$("hasil"),PER=20,
+lc=s=>(s||"").toLowerCase(),
+ts=u=>u.copiedAt?new Date(u.copiedAt).getTime():0;
+let users=[],semua=[],jumlah=PER;
+
+// Tanggal arsip: hari 1-15 => 01, hari 16+ => 16
+function arsip(u){
+  const d=new Date(u.copiedAt);
+  if(!u.copiedAt||isNaN(d))return"";
+  return`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${d.getUTCDate()>=16?"16":"01"}`;
+}
+
+function gambar(u,nama){
+  const a=u.avatarHeadshotUrl||"",t=arsip(u),n=encodeURIComponent(u.name||""),
+  l=u.id&&u.name&&t?`/server/users/data/${t}/assets/${n}/${u.id}-${n}-headshot.png`:"",
+  i=new Image(70,70);
+  i.className="img";i.alt=nama;i.loading="lazy";i.src=a||l;
+  i.onerror=()=>{i.onerror=null;if(a&&l)i.src=l};
+  return i;
+}
+
+function tampil(data){
+  const f=document.createDocumentFragment();
+  data.forEach(u=>{
+    const n=u.name||"",nama=u.displayName||n,a=document.createElement("a");
+    a.href="profil.html?user="+encodeURIComponent(n.toLowerCase());
+    a.style.cssText="text-decoration:none;color:#000";
+    a.innerHTML='<div class="user"><div class="info"><h3></h3><p></p></div></div>';
+    const d=a.firstChild,h=d.querySelector("h3");
+    h.textContent=nama;
+    d.querySelector("p").textContent="@"+n;
+    if(u.hasVerifiedBadge===true){
+      const v=new Image(15,15);v.src="/server/svg/certified.svg";v.alt="Verified";
+      h.append(" ",v);
+    }
+    d.prepend(gambar(u,nama));
+    f.append(a);
+  });
+  hasil.append(f);
+}
+
+function cari(q){
+  q=lc(q).trim();
+  semua=q?users.filter(u=>lc(u.displayName).includes(q)||lc(u.name||u.username).includes(q)):users;
+  jumlah=PER;
+  hasil.innerHTML="";
+  tampil(semua.slice(0,jumlah));
+}
+
+fetch("/server/users/data/users.json")
+.then(r=>{if(!r.ok)throw Error("Gagal memuat users.json: HTTP "+r.status);return r.json()})
+.then(d=>Promise.all((d.users||[]).map(n=>
+  fetch(`/server/users/user/${encodeURIComponent(n)}.json`)
+  .then(r=>r.ok?r.json():null).catch(()=>null))))
+.then(all=>{
+  // Hapus duplikat berdasarkan ID, ambil data terbaru
+  const m=new Map();
+  all.filter(Boolean).forEach(u=>{
+    const k=u.id?String(u.id):"username:"+lc(u.name||u.username),o=m.get(k);
+    if(!o||ts(u)>=ts(o))m.set(k,u);
+  });
+  users=[...m.values()].sort((a,b)=>
+    (a.displayName||a.name||"").localeCompare(b.displayName||b.name||"","id",{sensitivity:"base"}));
+  const q=new URLSearchParams(location.search).get("search")||"";
+  $("search").value=q;
+  cari(q);
+})
+.catch(e=>{console.error(e);hasil.innerHTML="<p>Data pengguna gagal dimuat.</p>"});
+
+$("search").addEventListener("input",e=>cari(e.target.value));
+
+addEventListener("scroll",()=>{
+  if(innerHeight+scrollY>=document.body.offsetHeight-100&&jumlah<semua.length){
+    const lama=jumlah;jumlah+=PER;
+    tampil(semua.slice(lama,jumlah));
+  }
+},{passive:true});
+</script>
+</body>
+</html>
