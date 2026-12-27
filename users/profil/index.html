@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="title">Profil - Roblox Indonesia</title>
+<meta name="description" content="Profil infomasi data data yang tersimpan halaman akun Roblox.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow">
+<meta name="theme-color" content="#202124">
+<link rel="canonical" href="https://robloxindonesia.github.io/users/profil.html">
+<link rel="icon" type="image/png" sizes="48x48" href="https://robloxindonesia.github.io/favicon.png">
+<link rel="icon" type="image/svg+xml" href="https://robloxindonesia.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://robloxindonesia.github.io/favicon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profil - Roblox Indonesia">
+<meta property="og:description" content="Profil infomasi data data yang tersimpan halaman akun Roblox.">
+<meta property="og:url" content="https://robloxindonesia.github.io/users/profil.html">
+<meta property="og:site_name" content="Roblox Indonesia">
+<meta property="og:image" content="https://robloxindonesia.github.io/favicon.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Profil - Roblox Indonesia">
+<meta name="twitter:description" content="Profil infomasi data data yang tersimpan halaman akun Roblox.">
+<meta name="twitter:image" content="https://robloxindonesia.github.io/favicon.png">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Profil - Roblox Indonesia","description":"Profil infomasi data data yang tersimpan halaman akun Roblox.","url":"https://robloxindonesia.github.io/users/profil.html","isPartOf":{"@type":"WebSite","name":"Roblox Indonesia","url":"https://robloxindonesia.github.io/"}}</script>
+
+<link rel="stylesheet" href="/server/style/profil.css">
+<link rel="stylesheet" href="/server/style/home-page.css">
+</head>
+<body>
+<div id="globalLayout"></div>
+
+<section class="profil">
+  <div class="background"><div id="back" class="back back1 back2">
+    <div class="banner"><img id="banner"></div>
+  </div></div>
+  <div class="avatar"><img id="avatar"></div>
+  <div class="info">
+    <h1><span id="displayName">Usermane Tidak Ada</span>
+      <img id="certified" src="/server/svg/icon.svg" width="20" height="20">
+      <img id="plus" src="/server/svg/icon.svg" width="20" height="20">
+    </h1>
+    <p>@<span id="username">Username Tidak Ada</span></p>
+    <div class="statistik">
+      <div><b id="friends">0</b><span>Teman</span></div>
+      <div><b id="followers">0</b><span>Pengikut</span></div>
+      <div><b id="following">0</b><span>Mengikuti</span></div>
+    </div>
+    <p id="bio">Sumber Pencarian Tidak Dapat Di Temukan Tekan Kembali <a href="/users">halama utama</a> atau belum daftar tekan untuk hubungi <a href="mailto:robloxindonesia.github.io@gmail.com?subject=Minta%20Simpan%20Halaman%20Akun&body=halo%20robloxindonesia_old%20nama%20username%20kami%20akan%20membalas.">robloxindonesia.github.io@gmail.com</a></p>
+    <div class="tombol">
+      <button id="editAvatar">Roblox</button>
+      <button id="editProfil">Edit Profil</button>
+      <button id="shareProfil">Bagikan</button>
+      <button id="menu">⋯</button>
+    </div>
+  </div>
+</section>
+
+<nav class="tab"><button id="tabTentang">Tentang</button><button id="tabKreasi">Kreasi</button></nav>
+
+<section id="tentang">
+  <h3>Saat Ini Memakai</h3><div id="memakai"></div>
+  <br><h3>Favorit</h3><div id="favorit"></div>
+  <br><h3>Komunitas</h3><div id="komunitas"></div>
+  
+</section>
+
+<section id="kreasi"><h3>Kreasi</h3><div id="gameList"></div></section>
+
+<div class="popup" id="popupProfil">
+  <div class="card1">
+    <h2>Edit Profil</h2>
+    <p>Peringatan Ini Hanya Edit Tampilan Bukan Simpan Beneran❗</p>
+    <input id="inputDisplay" placeholder="Display Name">
+    <input id="inputUsername" placeholder="Username">
+    <textarea id="inputDescription" placeholder="Deskripsi"></textarea>
+    <input id="inputFriends" type="number" placeholder="Teman">
+    <input id="inputFollowers" type="number" placeholder="Pengikut">
+    <input id="inputFollowing" type="number" placeholder="Mengikuti">
+    <label><input type="checkbox" id="inputVerified">Vertifikasi</label>
+    <label><input type="checkbox" id="inputPlus">Plus</label>
+    <button id="saveProfil">Simpan</button><button id="closeProfil">Batal</button>
+  </div>
+</div>
+
+<script src="/server/script/home-page.js"></script><script src="/server/script/profiles.js?v=3"></script>
+</body>
+</html>
 
